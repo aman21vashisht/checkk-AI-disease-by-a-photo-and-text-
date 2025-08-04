@@ -4,20 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Symptom Checker AI</title>
-    <link rel="stylesheet" href="index.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.12.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+
   <body>
     <main id="app-container">
       <header>
@@ -25,51 +28,73 @@
         <p class="tagline">Get potential insights based on your symptoms</p>
       </header>
 
+      <!-- Symptom Input Card -->
       <div class="card">
         <div id="input-section">
           <label for="symptoms-input">Describe your symptoms</label>
           <textarea
             id="symptoms-input"
             rows="6"
-            placeholder="For example: I have a persistent cough, a slight fever, and a headache. I am 35 years old."
+            placeholder="e.g., Persistent cough, slight fever, headache..."
             aria-label="Symptom description input"
           ></textarea>
-          
+
+          <!-- Upload Image -->
           <div id="image-upload-container">
-            <input type="file" id="image-input" accept="image/*" class="hidden">
-            <label for="image-input" class="upload-btn" role="button" aria-label="Upload an image of the symptom">
-                <i class="material-icons">photo_camera</i>
-                <span>Upload Photo (Optional)</span>
+            <input
+              type="file"
+              id="image-input"
+              accept="image/*"
+              class="hidden"
+            />
+            <label
+              for="image-input"
+              class="upload-btn"
+              role="button"
+              aria-label="Upload an image of the symptom"
+            >
+              <i class="material-icons">photo_camera</i>
+              <span>Upload Photo (Optional)</span>
             </label>
           </div>
 
+          <!-- Preview Uploaded Image -->
           <div id="image-preview-container" class="hidden">
             <img id="image-preview" src="#" alt="Image preview" />
-            <button id="remove-image-btn" aria-label="Remove selected image">
+            <button id="remove-image-btn" aria-label="Remove image">
               <i class="material-icons">close</i>
             </button>
           </div>
-          
+
+          <!-- Analyze Button -->
           <button id="analyze-button" aria-label="Analyze symptoms">
             <span class="button-text">Analyze Symptoms</span>
           </button>
         </div>
       </div>
-      
-      <div id="loading-indicator" class="hidden" role="status" aria-live="polite">
+
+      <!-- Loading Indicator -->
+      <div
+        id="loading-indicator"
+        class="hidden"
+        role="status"
+        aria-live="polite"
+      >
         <div class="spinner"></div>
         <p>Analyzing...</p>
       </div>
 
+      <!-- AI Results -->
       <div id="results-section" class="hidden">
         <div id="disclaimer-container"></div>
         <div id="conditions-container"></div>
       </div>
 
+      <!-- Error -->
       <div id="error-container" class="hidden" role="alert"></div>
-
     </main>
-    <script type="module" src="index.tsx"></script>
-  <script type="module" src="/index.tsx"></script>
-</body>
+
+    <!-- App Entry Script (for Vite + TypeScript) -->
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>
